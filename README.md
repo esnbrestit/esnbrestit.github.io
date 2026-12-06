@@ -41,7 +41,18 @@ hugo server          # prévisualise sur http://localhost:1313
 hugo                 # génère le site dans public/
 ```
 
-Déployer ensuite le contenu de `public/` sur l'hébergement web (esn-brest.fr).
+### GitHub Pages (esn-brest.fr)
+
+Le déploiement est automatisé par `.github/workflows/deploy-pages.yml` : à chaque push sur `master`, GitHub Actions compile le site avec Hugo et le publie sur GitHub Pages.
+
+Configuration côté GitHub (à faire une fois) :
+
+1. Créer le dépôt sur GitHub, puis pousser : `git remote add origin git@github.com:<user>/<repo>.git && git push -u origin master`
+2. Settings → Pages → Build and deployment → Source : **GitHub Actions**
+3. Le premier run du workflow publie le site sur `https://<user>.github.io/<repo>/`
+4. Domaine personnalisé : Settings → Pages → Custom domain = `esn-brest.fr` (le fichier `static/CNAME` est déjà embarqué), puis chez le registrar du domaine, pointer les enregistrements A vers les IP de GitHub Pages (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`) ou un CNAME vers `<user>.github.io` pour `www`. Cocher **Enforce HTTPS**.
+
+Pour prévisualiser localement : `hugo server`.
 
 ## Structure
 
