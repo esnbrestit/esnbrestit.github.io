@@ -1,0 +1,45 @@
+# ESN Brest contact details — edit here; they appear site-wide (contact page, footer).
+
+[contact]
+  association = "Erasmus Student Network Brest (ESN Brest)"
+  ligne1 = "3 rue des Archives"
+  ligne2 = "29200 Brest, France"
+  lieu = "Université de Bretagne Occidentale (UBO), room A001b"
+  email = "brest.esn@gmail.com"
+  email_label = "brest.esn@gmail.com"
+
+[liens]
+  hashtags = ["#THISisESN", "#ErasmusGeneration", "#ESNBrest"]
+  instagram = "https://www.instagram.com/esn_brest/"
+  instagram_label = "@esn_brest"
+  facebook = "https://www.facebook.com/ESN-Brest-103194038478385/"
+  facebook_label = "ESN Brest"
+  helloasso = "https://www.helloasso.com/associations/erasmus-student-network-brest"
+  helloasso_label = "Our HelloAsso page"
+  whatsapp_label = "ESN Brest WhatsApp groups"
+  # WhatsApp group invite link (replace with the current one)
+  whatsapp = "https://www.instagram.com/esn_brest/"
+  esncard = "https://www.helloasso.com/associations/erasmus-student-network-brest"
+  esncard_label = "Get the ESNcard"
+  events = "https://activities.esn.org/organisation/esn-brest"
+  events_label = "All our events (Erasmus Generation Activities)"
+  esnfrance = "https://www.esnfrance.org/"
+  esnfrance_label = "ESN France"
+  esnintl = "https://esn.org/"
+  esnintl_label = "ESN International"
+  section_account = "https://accounts.esn.org/section/fr-bres-esn"
+
+# Useful links for international students in Brest
+[[liens_utiles]]
+  label = "Université de Bretagne Occidentale (UBO)"
+  url = "https://www.univ-brest.fr/"
+[[liens_utiles]]
+  label = "CROUS Bretagne — student housing"
+  url = "https://www.crous-bretagne.fr/"
+[[liens_utiles]]
+  label = "Bibus — public transport in Brest"
+  url = "https://www.bibus.fr/"
+[[liens_utiles]]
+  label = "City of Brest"
+  url = "https://www.brest.fr/"
+

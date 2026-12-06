@@ -1,0 +1,52 @@
+[nav_menu]
+other = "Menu"
+[cta_international]
+other = "I am an international student"
+[cta_international_sub]
+other = "Living in Brest: practical info and support"
+[cta_mobility]
+other = "I want to go abroad"
+[cta_mobility_sub]
+other = "International mobility, how it works"
+[cta_volunteer]
+other = "Become a volunteer"
+[cta_volunteer_sub]
+other = "Join the ESN Brest team"
+[activities_title]
+other = "Our regular activities"
+[activities_all]
+other = "All our activities"
+[events_title]
+other = "Our events"
+[events_sub]
+other = "Parties, trips, cultural visits, sports… Register on HelloAsso."
+[where]
+other = "Where"
+[when]
+other = "When"
+[register]
+other = "Register"
+[learn_more]
+other = "Learn more"
+[follow_us]
+other = "Follow us"
+[contact_block_title]
+other = "Write to us / find us"
+[address]
+other = "Address"
+[email]
+other = "Email"
+[useful_links]
+other = "Useful links"
+[our_networks]
+other = "Our social networks"
+[hashtags]
+other = "Hashtags"
+[esn_network]
+other = "The ESN network"
+[legal]
+other = "Non-profit organisation (loi 1901) — Erasmus Student Network Brest. Website built by volunteers."
+[lang_switch]
+other = "Langue"
+[skip_to_content]
+other = "Skip to content"
