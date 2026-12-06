@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ $s := index (index hugo.Data .Site.Language.Lang) "site" }}
+<section class="hero">
+  <div class="container">
+    <h1 class="hero-title">{{ .Params.hero_title }}</h1>
+    <p class="hero-sub">{{ .Params.hero_sub }}</p>
+    <div class="cta-grid">
+      <a class="cta-card" style="--c: var(--cyan)" href="{{ (.Site.GetPage "/vivre-a-brest/").RelPermalink }}">
+        <span class="cta-title">{{ T "cta_international" }}</span>
+        <span class="cta-sub">{{ T "cta_international_sub" }}</span>
+      </a>
+      <a class="cta-card" style="--c: var(--magenta)" href="{{ (.Site.GetPage "/esn/").RelPermalink }}">
+        <span class="cta-title">{{ T "cta_mobility" }}</span>
+        <span class="cta-sub">{{ T "cta_mobility_sub" }}</span>
+      </a>
+      <a class="cta-card" style="--c: var(--orange)" href="{{ (.Site.GetPage "/contact/").RelPermalink }}">
+        <span class="cta-title">{{ T "cta_volunteer" }}</span>
+        <span class="cta-sub">{{ T "cta_volunteer_sub" }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">{{ T "activities_title" }}</h2>
+    <div class="card-grid">
+      {{ range (where .Site.RegularPages "Section" "activites" ).ByWeight }}
+        {{ partial "activity-card.html" . }}
+      {{ end }}
+    </div>
+    <p class="center"><a class="btn" href="{{ (.Site.GetPage "/activites/").RelPermalink }}">{{ T "activities_all" }} →</a></p>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <h2 class="section-title">{{ T "events_title" }}</h2>
+    <p class="lead">{{ T "events_sub" }}</p>
+    <p class="center">
+      <a class="btn" href="{{ $s.liens.events }}" target="_blank" rel="noopener">{{ $s.liens.events_label }} ↗</a>
+      <a class="btn btn-outline" href="{{ $s.liens.helloasso }}" target="_blank" rel="noopener">{{ $s.liens.helloasso_label }} ↗</a>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    {{ .Content }}
+  </div>
+</section>
+{{ end }}

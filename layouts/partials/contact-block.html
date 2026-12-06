@@ -1,0 +1,29 @@
+{{ $s := index (index hugo.Data .Site.Language.Lang) "site" }}
+<section class="contact-block">
+  <h2>{{ T "contact_block_title" }}</h2>
+  <div class="contact-grid">
+    <div>
+      <h3>{{ T "address" }}</h3>
+      <address>
+        {{ $s.contact.association }}<br>
+        {{ $s.contact.ligne1 }}<br>
+        {{ $s.contact.ligne2 }}<br>
+        {{ $s.contact.lieu }}
+      </address>
+    </div>
+    <div>
+      <h3>{{ T "email" }}</h3>
+      <p><a href="mailto:{{ $s.contact.email }}">{{ $s.contact.email_label }}</a></p>
+    </div>
+    <div>
+      <h3>{{ T "our_networks" }}</h3>
+      <ul class="plain-list">
+        <li><a href="{{ $s.liens.instagram }}" target="_blank" rel="noopener">Instagram — {{ $s.liens.instagram_label }}</a></li>
+        <li><a href="{{ $s.liens.facebook }}" target="_blank" rel="noopener">Facebook — {{ $s.liens.facebook_label }}</a></li>
+        <li><a href="{{ $s.liens.whatsapp }}" target="_blank" rel="noopener">WhatsApp — {{ $s.liens.whatsapp_label }}</a></li>
+        <li><a href="{{ $s.liens.helloasso }}" target="_blank" rel="noopener">{{ $s.liens.helloasso_label }}</a></li>
+        <li><a href="{{ $s.liens.escard }}" target="_blank" rel="noopener">{{ $s.liens.escard_label }}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

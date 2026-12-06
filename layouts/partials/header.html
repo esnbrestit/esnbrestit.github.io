@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ .Site.Home.Permalink }}" aria-label="ESN Brest — {{ T "nav_menu" }}">
+      <img src="{{ "images/esn-brest-logo.svg" | relURL }}" alt="ESN Brest — Erasmus Student Network" class="brand-logo">
+    </a>
+    <nav class="main-nav" aria-label="{{ T "nav_menu" }}">
+      <ul>
+        {{ $current := . }}
+        {{ range .Site.Menus.main }}
+          <li><a href="{{ .URL | relLangURL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+    <div class="lang-switch" aria-label="{{ T "lang_switch" }}">
+      {{ range .AllTranslations }}
+        {{ if ne .Lang $.Site.Language.Lang }}<a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}">{{ .Language.Label }}</a>{{ else }}<span class="current" aria-current="true">{{ .Language.Label }}</span>{{ end }}
+      {{ end }}
+    </div>
+  </div>
+</header>

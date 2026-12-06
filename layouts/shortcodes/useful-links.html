@@ -1,0 +1,6 @@
+{{ $s := index (index hugo.Data .Site.Language.Lang) "site" }}
+<ul>
+  {{ range $s.liens_utiles }}
+    <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }} ↗</a></li>
+  {{ end }}
+</ul>

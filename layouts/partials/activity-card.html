@@ -1,0 +1,8 @@
+{{/* Carte d'activité : . = page d'activité */}}
+<article class="card activity-card" style="--c: {{ .Params.couleur | default "#ec008c" }}">
+  <h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ with .Params.quand }}<p class="card-meta"><span class="meta-label">{{ T "when" }}</span> {{ . }}</p>{{ end }}
+  {{ with .Params.lieu }}<p class="card-meta"><span class="meta-label">{{ T "where" }}</span> {{ . }}</p>{{ end }}
+  <div class="card-desc">{{ .Summary }}</div>
+  {{ with .Params.lien }}<p class="card-cta"><a class="btn btn-small" href="{{ . }}" target="_blank" rel="noopener">{{ T "register" }} ↗</a></p>{{ end }}
+</article>

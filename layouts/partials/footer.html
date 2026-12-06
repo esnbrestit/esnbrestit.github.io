@@ -1,0 +1,39 @@
+{{ $s := index (index hugo.Data .Site.Language.Lang) "site" }}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="{{ "images/esn-brest-logo-white.svg" | relURL }}" alt="ESN Brest — Erasmus Student Network" class="footer-logo">
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">{{ T "contact_block_title" }}</h2>
+      <address>
+        {{ $s.contact.association }}<br>
+        {{ $s.contact.ligne1 }}<br>
+        {{ $s.contact.ligne2 }}<br>
+        {{ $s.contact.lieu }}<br>
+        <a href="mailto:{{ $s.contact.email }}">{{ $s.contact.email_label }}</a>
+      </address>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">{{ T "our_networks" }}</h2>
+      <ul class="footer-links">
+        <li><a href="{{ $s.liens.instagram }}" target="_blank" rel="noopener">Instagram {{ $s.liens.instagram_label }}</a></li>
+        <li><a href="{{ $s.liens.facebook }}" target="_blank" rel="noopener">Facebook {{ $s.liens.facebook_label }}</a></li>
+        <li><a href="{{ $s.liens.helloasso }}" target="_blank" rel="noopener">{{ $s.liens.helloasso_label }}</a></li>
+        <li><a href="{{ $s.liens.esncard }}" target="_blank" rel="noopener">{{ $s.liens.esncard_label }}</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-title">{{ T "esn_network" }}</h2>
+      <ul class="footer-links">
+        <li><a href="{{ $s.liens.esnfrance }}" target="_blank" rel="noopener">{{ $s.liens.esnfrance_label }}</a></li>
+        <li><a href="{{ $s.liens.esnintl }}" target="_blank" rel="noopener">{{ $s.liens.esnintl_label }}</a></li>
+        <li><a href="{{ $s.liens.events }}" target="_blank" rel="noopener">{{ $s.liens.events_label }}</a></li>
+      </ul>
+      <p class="hashtags">{{ range $i, $h := $s.liens.hashtags }}{{ if $i }} · {{ end }}{{ $h }}{{ end }}</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ now.Format "2006" }} {{ $s.contact.association }} — {{ T "legal" }}</p>
+  </div>
+</footer>

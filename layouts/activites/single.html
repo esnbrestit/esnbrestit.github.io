@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="section">
+  <div class="container prose">
+    <p class="breadcrumb"><a href="{{ (.Site.GetPage "/activites/").RelPermalink }}">{{ T "activities_all" }}</a> →</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.quand }}<p class="meta-line"><strong>{{ T "when" }} :</strong> {{ . }}</p>{{ end }}
+    {{ with .Params.lieu }}<p class="meta-line"><strong>{{ T "where" }} :</strong> {{ . }}</p>{{ end }}
+    {{ .Content }}
+    {{ with .Params.lien }}<p><a class="btn" href="{{ . }}" target="_blank" rel="noopener">{{ T "register" }} ↗</a></p>{{ end }}
+  </div>
+</article>
+{{ end }}
