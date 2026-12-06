@@ -1,7 +1,9 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ .Site.Home.Permalink }}" aria-label="ESN Brest — {{ T "nav_menu" }}">
-      <img src="{{ "images/esn-brest-logo.svg" | relURL }}" alt="ESN Brest — Erasmus Student Network" class="brand-logo">
+      {{/* Variante claire (texte noir) et sombre (texte blanc) du logo officiel */}}
+      <img src="{{ "images/esn-brest-logo.svg" | relURL }}" alt="ESN Brest — Erasmus Student Network" class="brand-logo brand-logo-light">
+      <img src="{{ "images/esn-brest-logo-white.svg" | relURL }}" alt="" class="brand-logo brand-logo-dark" aria-hidden="true">
     </a>
     <nav class="main-nav" aria-label="{{ T "nav_menu" }}">
       <ul>

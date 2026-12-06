@@ -105,6 +105,10 @@ img { max-width: 100%; height: auto; }
 .brand { display: inline-flex; align-items: center; }
 /* zone de sécurité du logo (VIM) : respiration autour */
 .brand-logo { height: 52px; width: auto; display: block; }
+/* En thème sombre, on affiche la variante à texte blanc (texte noir illisible sur fond sombre) */
+.brand-logo-dark { display: none; }
+[data-theme="dark"] .brand-logo-light { display: none; }
+[data-theme="dark"] .brand-logo-dark { display: block; }
 
 .main-nav { margin-left: auto; }
 .main-nav ul {
