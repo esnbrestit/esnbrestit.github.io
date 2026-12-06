@@ -1,0 +1,74 @@
+# Site ESN Brest — https://esn-brest.fr
+# Toute la configuration éditable est ici (infos de contact, menus) :
+# - infos de contact / réseaux sociaux : data/fr/site.toml et data/en/site.toml
+# - contenus des pages : content/fr/... et content/en/...
+
+baseURL = "https://esn-brest.fr/"
+title = "ESN Brest"
+defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = false   # le français est à la racine (/), l'anglais sous /en/
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]   # pas de taxonomies sur un site minimal
+
+[pagination]
+  pagerSize = 20
+
+# ---------------------------------------------------------------- Français
+[languages.fr]
+  locale = "fr-FR"
+  label = "Français"
+  weight = 1
+  contentDir = "content/fr"
+  title = "ESN Brest — L'association d'accueil des étudiants internationaux à Brest"
+  [languages.fr.params]
+    description = "ESN Brest (Erasmus Student Network) accueille et intègre les étudiants internationaux à Brest et sensibilise les jeunes Français à la mobilité internationale."
+  [[languages.fr.menus.main]]
+    name = "Accueil"
+    pageRef = "/"
+    weight = 1
+  [[languages.fr.menus.main]]
+    name = "ESN"
+    pageRef = "/esn/"
+    weight = 2
+  [[languages.fr.menus.main]]
+    name = "Activités"
+    pageRef = "/activites/"
+    weight = 3
+  [[languages.fr.menus.main]]
+    name = "Vivre à Brest"
+    pageRef = "/vivre-a-brest/"
+    weight = 4
+  [[languages.fr.menus.main]]
+    name = "Contact"
+    pageRef = "/contact/"
+    weight = 5
+
+# ---------------------------------------------------------------- English
+[languages.en]
+  locale = "en-GB"   # anglais britannique, conforme au manuel d'identité visuelle ESN
+  label = "English"
+  weight = 2
+  contentDir = "content/en"
+  title = "ESN Brest — The welcome association for international students in Brest"
+  [languages.en.params]
+    description = "ESN Brest (Erasmus Student Network) welcomes and helps international students settle in Brest and promotes international mobility among French students."
+  [[languages.en.menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 1
+  [[languages.en.menus.main]]
+    name = "ESN"
+    pageRef = "/esn/"
+    weight = 2
+  [[languages.en.menus.main]]
+    name = "Activities"
+    pageRef = "/activites/"
+    weight = 3
+  [[languages.en.menus.main]]
+    name = "Living in Brest"
+    pageRef = "/vivre-a-brest/"
+    weight = 4
+  [[languages.en.menus.main]]
+    name = "Contact"
+    pageRef = "/contact/"
+    weight = 5
