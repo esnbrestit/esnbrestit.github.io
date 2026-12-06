@@ -5,6 +5,7 @@
      green #7ac143, dark blue #2e3192 (2 couleurs par bloc max.)
    - Titres : Kelson Sans (display) -> alternative web autorisée : Oswald
    - Texte : Lato (content font)
+   - Thème clair/sombre : data-theme="dark" sur <html>, persisté en localStorage
    ============================================================ */
 
 :root {
@@ -17,9 +18,29 @@
   --white: #ffffff;
   --grey: #f4f4f6;
   --grey-dark: #6b6b76;
+  /* couleurs sémantiques (thème clair) */
+  --bg: var(--white);
+  --bg-soft: var(--grey);
+  --card-bg: var(--white);
+  --text: var(--black);
+  --muted: var(--grey-dark);
+  --border: #ececf0;
+  --border-strong: #e6e6ea;
   --font-display: "Oswald", "Kelson Sans", sans-serif;
   --font-body: "Lato", sans-serif;
   --container: 1080px;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0d0e2b;
+  --bg-soft: #15173c;
+  --card-bg: #15173c;
+  --text: #ffffff;
+  --muted: #b6b8dd;
+  --border: #26285c;
+  --border-strong: #2f3170;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -31,8 +52,9 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.65;
-  color: var(--black);
-  background: var(--white);
+  color: var(--text);
+  background: var(--bg);
+  transition: background-color .2s ease, color .2s ease;
 }
 
 h1, h2, h3, .cta-title, .card-title, .btn, .main-nav a, .footer-title {
@@ -69,8 +91,8 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- Header ---------- */
 .site-header {
-  border-bottom: 1px solid #ececf0;
-  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 .header-inner {
   display: flex;
@@ -94,7 +116,7 @@ img { max-width: 100%; height: auto; }
   padding: 0;
 }
 .main-nav a {
-  color: var(--black);
+  color: var(--text);
   font-size: .95rem;
   font-weight: 500;
   letter-spacing: .04em;
@@ -113,8 +135,28 @@ img { max-width: 100%; height: auto; }
   text-transform: uppercase;
   letter-spacing: .05em;
 }
-.lang-switch a { color: var(--grey-dark); }
+.lang-switch a { color: var(--muted); }
 .lang-switch .current { color: var(--magenta); }
+
+/* ---------- Bouton thème clair/sombre ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--magenta); border-color: var(--magenta); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.icon-sun { display: none; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 72px 0 56px; }
@@ -123,7 +165,7 @@ img { max-width: 100%; height: auto; }
   font-size: clamp(1.1rem, 2vw, 1.35rem);
   max-width: 52ch;
   margin: 0 0 40px;
-  color: var(--black);
+  color: var(--text);
 }
 
 .cta-grid {
@@ -133,11 +175,11 @@ img { max-width: 100%; height: auto; }
 }
 .cta-card {
   display: block;
-  border: 2px solid var(--black);
+  border: 2px solid var(--text);
   border-top: 8px solid var(--c, var(--magenta));
   padding: 20px 22px;
-  color: var(--black);
-  background: var(--white);
+  color: var(--text);
+  background: var(--card-bg);
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .cta-card:hover {
@@ -146,11 +188,11 @@ img { max-width: 100%; height: auto; }
   text-decoration: none;
 }
 .cta-title { display: block; font-size: 1.3rem; margin-bottom: 6px; }
-.cta-sub { display: block; font-family: var(--font-body); font-size: .95rem; color: var(--grey-dark); }
+.cta-sub { display: block; font-family: var(--font-body); font-size: .95rem; color: var(--muted); }
 
 /* ---------- Sections ---------- */
 .section { padding: 56px 0; }
-.section-tint { background: var(--grey); }
+.section-tint { background: var(--bg-soft); }
 .section-title { margin-bottom: 28px; }
 .lead { font-size: 1.15rem; max-width: 60ch; }
 .center { text-align: center; }
@@ -167,9 +209,9 @@ img { max-width: 100%; height: auto; }
   margin: 6px 8px 6px 0;
   cursor: pointer;
 }
-.btn:hover { background: var(--black); border-color: var(--black); text-decoration: none; color: var(--white); }
-.btn-outline { background: transparent; color: var(--black); border-color: var(--black); }
-.btn-outline:hover { background: var(--black); color: var(--white); }
+.btn:hover { background: var(--text); border-color: var(--text); text-decoration: none; color: var(--bg); }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--text); }
+.btn-outline:hover { background: var(--text); color: var(--bg); }
 .btn-small { padding: 8px 18px; font-size: .9rem; }
 
 /* ---------- Cartes activités ---------- */
@@ -180,13 +222,13 @@ img { max-width: 100%; height: auto; }
   margin-bottom: 28px;
 }
 .card {
-  border: 1px solid #e6e6ea;
+  border: 1px solid var(--border-strong);
   border-top: 6px solid var(--c, var(--magenta));
   padding: 20px 22px;
-  background: var(--white);
+  background: var(--card-bg);
 }
 .card-title { margin-top: 0; }
-.card-title a { color: var(--black); }
+.card-title a { color: var(--text); }
 .card-title a:hover { color: var(--c, var(--magenta)); }
 .card-meta { margin: .2rem 0; font-size: .95rem; }
 .meta-label {
@@ -194,7 +236,7 @@ img { max-width: 100%; height: auto; }
   font-size: .78rem;
   text-transform: uppercase;
   letter-spacing: .08em;
-  color: var(--grey-dark);
+  color: var(--muted);
   margin-right: 6px;
 }
 .card-desc { margin: 10px 0 4px; }
@@ -210,7 +252,7 @@ img { max-width: 100%; height: auto; }
   margin: 1.4rem 0;
   padding: 12px 20px;
   border-left: 6px solid var(--magenta);
-  background: var(--grey);
+  background: var(--bg-soft);
 }
 
 .breadcrumb { font-size: .9rem; margin-bottom: .5rem; }
@@ -223,7 +265,7 @@ img { max-width: 100%; height: auto; }
 .contact-block {
   margin-top: 2.5rem;
   border-top: 6px solid var(--blue);
-  background: var(--grey);
+  background: var(--bg-soft);
   padding: 28px 32px;
 }
 .contact-grid {
